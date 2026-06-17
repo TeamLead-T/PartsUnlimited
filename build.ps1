@@ -51,5 +51,5 @@ Set-Content -Path $manifestFile -Value $sourceManifest
 $destinationFile = Join-Path $BuildStagingDirectory "partsunlimited.zip"
 
 $regexOutputDirectory = $outputDirectory.Replace('\','\\')
-
+#Just a test
 Invoke-Expression "& 'C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe' --% -verb:sync -source:manifest=`'$manifestFile`' -dest:package=`'$destinationFile`' -declareParam:name='IIS Web Application Name',kind=ProviderPath,scope=IisApp,match=^$regexOutputDirectory,defaultValue='Default Web Site/site1',tags=IisApp -declareParam:name='IIS Web Application Name',kind=ProviderPath,scope=setAcl,match=^$regexOutputDirectory,tags=IisApp"
